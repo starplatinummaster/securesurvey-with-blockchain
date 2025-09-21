@@ -1,0 +1,374 @@
+\newcommand{\CLASSINPUTtoptextmargin}{2.4cm}
+\newcommand{\CLASSINPUTbottomtextmargin}{4.6cm}
+
+\documentclass[conference, letterpaper, 11pt]{IEEEtran}
+
+% \usepackage[hidelinks]{hyperref} % hyperlinks & URLs without that highlight option
+\usepackage{graphicx} % images
+\usepackage{tabularx} % table - dynamic adjust
+\usepackage[ruled,vlined]{algorithm2e} % writing algorithms in structured , pseudo-code style
+\usepackage{algpseudocode} % algorithm
+\usepackage{float}
+
+\renewcommand{\figurename}{Figure}
+
+\setlength{\columnsep}{0.24 in}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+% updated-Building-Secure-and-Decentralized-Survey-Methodology-A-Comprehensive-Solution-with-FIDO2-Authentication-and-Fluree
+
+% Title and Author Details
+\title{Building Secure and Decentralized Survey Methodology: A Comprehensive Solution with FIDO2 Authentication and Fluree}
+
+\author{
+    \IEEEauthorblockN{
+        Jawahar Balachandher,
+        Chandana Dongre, 
+        Somanshu Bhattacharyya, 
+        Rohit Hunashikatti, 
+        Sarasvathi V \\ 
+    }
+    \IEEEauthorblockA{
+        Department of Computer Science and Engineering, \\
+        PES University, Bangalore, Karnataka, India \\
+        Emails: jawahar.balachandher@gmail.com, dongrechandana@gmail.com, somanshu1405@gmail.com, \\rohitxb@gmail.com, sarsvathiv@pes.edu
+    }
+}
+
+% Begin Document
+\begin{document}
+
+\maketitle
+
+% Abstract and Keywords
+\begin{abstract}
+    Traditional survey systems struggle with data immutability, privacy protection, and reliable storage. These limitations compromise transparency, security, and data integrity. This paper proposes a decentralized and secure survey platform to address these challenges. Fast Identity Online 2 (FIDO2) passwordless authentication strengthens user verification, backed by public key cryptography. Fluree, a permissioned blockchain-based graph database, ensures decentralized storage and minimizes data tampering. Smart codes are designed based on user requirements, while integrated statistical analyses enhance data insights. This approach of integrating these technologies prioritizes transparency, security, and integrity in the data collection process while maintaining a seamless user experience. By fostering trust among stakeholders, it enables reliable, data-driven decision-making.
+\end{abstract}
+
+\begin{IEEEkeywords}
+FIDO2; Fluree; Decentralized Survey; Passwordless Authentication; Data Security; Blockchain; Public Key Cryptography; Web3
+\end{IEEEkeywords}
+
+% Section 1: Introduction
+\section{Introduction}
+In today's interconnected world, surveys play an important role in collecting data for research, policymaking and decision-making for driving social progress  across industries such as marketing, healthcare, and social welfare. However, this also raises significant concerns about security, data integrity, and user privacy. Traditional survey methods often rely on centralized data storage, with encryption methods like Secure Sockets Layer (SSL) or Transport Layer Security (TLS) used to secure data during transmission, these systems remain vulnerable to threats such as hacking, unauthorized access, phishing, and data breaches. A single point of failure is created by centralized storage, risking sensitive survey data. Also, conventional systems lack mechanisms to guarantee transparency and immutable records of survey data, damaging trust.
+
+Our study suggests that by using transparent and immutable data storage, the proposed method outperforms traditional approaches in protecting private data and preserving user trust. It provides a strong, flexible, and transparent answer to today's problems with safe data gathering and survey administration. This method presents a decentralized survey methodology that makes use of the blockchain-enabled database, Fluree, and FIDO2 passwordless authentication. FIDO2 authentication uses common public key cryptography methods, like Elliptic Curve Cryptography (ECC), which do away with passwords and offer a safe and easily accessible alternatives. The Raft consensus mechanism in Fluree’s blockchain-based database ensures consistency and data integrity across distributed systems. It also provides a verifiable audit trail, strengthening confidence in the survey process.
+
+We aim to significantly impact the survey industry by enhancing trust among participants, administrators, analysts, and social workers, ultimately benefiting society. It will make the surveys safer, more transparent, and fair for all users. This will lead to transforming data collection and usage into developing policies and social progress. It will be a development in technology, based on principles that will support security, openness, and user-centered design in the digital age.
+
+% Section 2: Literature Survey
+\section{Literature Survey}
+S. E. Çelik et al. \cite{one} investigate the innovative role of blockchain technology in survey systems and explored its advantages. This paper lays down the benefits of blockchain in surveys and shows its promising side by exemplifying a case study of pre-election polling in Turkey. Focused on the implementation of a blockchain-based poll system, there was an increase of 21 percent in the overall accuracy score.
+
+In \cite{two}, Gilda et al. explored Hyperledger Fabric and smart contracts to protect data privacy in education, emphasizing transparent, immutable consent chains and the need for security assessments and parental consent. The purpose of this paper by Rasheed et al. \cite{three} is to introduce a blockchain-based strategy for conducting a national population census with concerns about the incompleteness of population cover and possible racial or ethnic bias. In this study, Rasheed et al. have proposed an architecture for the system. A comparative analysis in the paper by Petriv et al. \cite{four} of modern blockchain-based decentralized databases focuses on security, scalability, and compliance challenges, while highlighting architectures, consensus mechanisms, and advanced authentication methods like public key cryptography and smart contracts.
+
+Nayak et al. \cite{five} discussed the strengths and weaknesses of online surveys, highlighting issues like sampling biases and confidentiality concerns despite their cost-effectiveness and speed. They emphasize blockchain’s potential in improving data collection methods. Leveraging Fluree’s semantic data infrastructure, which integrates a robust knowledge graph database and a secure data pipeline toolset, the initiative facilitates trusted data sharing and digital regulatory information management \cite{six}.
+
+The integration of Semantic Web and blockchain technologies has emerged as a foundational aspect of Web3, facilitating decentralized and semantically enriched data management. Research by Shkembi et al. \cite{seven} highlights the scalability trilemma—balancing decentralization, security, and scalability—as a critical challenge in blockchain networks, with semantic enhancements offering potential solutions.
+
+Klieme et al. \cite{eight} propose that FIDO2/WebAuthn offers passwordless authentication using public/private key cryptography and biometrics but lacks post-login attack detection. Extending it for continuous web authentication could enhance security, though browser compatibility and implementation challenges remain. Further research by Ravilla et al. \cite{nine} explores multi-factor authentication, biometrics, cross-device functionality, and blockchain integration, advancing FIDO2’s accessibility, security, and adoption.
+
+SurveyJS is an open-source toolkit for creating dynamic, adaptive surveys and forms. It integrates seamlessly with frameworks like React, Angular, and Vue, using a JSON-based schema for flexible survey design and consistent data handling \cite{thirteen}. Jain et al. \cite{fifteen} present a blockchain-based verification system that enhances the security and immutability of academic credentials, addressing the challenges of counterfeit certificates and streamlining the verification process for students.
+
+% Section 3: Proposed Methodology
+\section{Proposed Methodology}
+The proposed methodology suggests an intricate approach in the construction of a secure survey using advanced authentication and blockchain technology.
+
+\subsection{Proposed Architecture}
+
+Fig.~\ref{fig:architecture_design} presents a secure survey application that uses FIDO2 authentication and a permissioned blockchain-based graph database called Fluree. The system consists of three main components: Users, Application Front-end, and Fluree. Users are divided into three categories: participants, creators, and administrators. Participants respond to surveys created by surveyors, while creators design surveys, and administrators oversee user management and survey operations. FIDO2 provides secure, phishing-resistant authentication using biometric or hardware-based methods and enables secure access with improved user experience.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/architecture-design.png}
+    \caption{Architecture for Secure Survey System.}
+    \label{fig:architecture_design}
+\end{figure}
+
+The application front-end serves as an interface for interacting with Fluree. It collects survey responses and securely transmits them to Fluree for storage. To provide solid evidence for informed decision making, the blockchain data is retrieved and provides insights. Fluree stores all survey questions, their responses, and user information in a manner that is immutable, transparent, and auditable. Our system's modern architecture guarantees secure, user-friendly, and transparent survey and user management.
+
+\subsection{Security Design}
+
+Fig.~\ref{fig:security_design} illustrates the security design, showing the flow from FIDO2 authentication to the recording of transactions on Fluree. The system utilizes public-key cryptography, with methods such as secp256r1 (Elliptic Curve Cryptography, ECC) ensuring strong security while maintaining efficient performance for cryptographic protocols. A FIDO-supported hardware key, such as YubiKey, offers secure user authentication through Personal Identification Numbers (PINs) or biometrics \cite{fourteen}. The FIDO system generates a private key for the user, which is validated against its corresponding public key. Upon successful verification, a FIDO Auth ID is created. This information, including the generated FIDO Auth ID and the user’s username, is sent to Fluree’s system, where the Elliptic Curve Digital Signature Algorithm (ECDSA) with the secp256k1 curve generates a unique key pair, consisting of a Fluree Public Key and a Fluree Private Key, which in turn generates a Fluree Auth ID. The combination of the Fluree Private Key and the Auth ID forms a JSON Web Token (JWT), which securely signs and authorizes transactions recorded immutably on Fluree’s blockchain ledger.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fido-fluree-integration.png}
+    \caption{Security Design: From FIDO2 Authentication to Fluree Transaction.}
+    \label{fig:security_design}
+\end{figure}
+
+This approach guarantees that every transaction is legitimate, authorized, and directly associated with the authenticated user. By integrating FIDO’s passwordless authentication with Fluree’s secure ledger, the system eliminates the complexities of traditional password management, enhances security, and ensures data integrity and traceability. Users can authenticate and authorize actions without the need to manually manage passwords or private keys, ensuring a seamless and efficient user experience.
+
+\subsection{User Registration and Login using FIDO2}
+
+Our approach utilizes FIDO2 for secure user authentication, leveraging public-key cryptography. The process, as outlined in Algorithm~\ref{alg:registration}, involves generating a cryptographic challenge and requesting the user’s device to create a key pair. This ensures that the private key is safely stored on the user's device, usually in a Secure Element, Trusted Platform Module (TPM), or device-specific secure storage. This guarantees that the private key remains protected. The corresponding public key is sent to the authentication server, ensuring the private key never leaves the device. External authenticators, such as hardware tokens or biometric devices, are supported through the Client To Authenticator Protocol (CTAP), while WebAuthn provides the browser-based API to facilitate the interaction between the server and client. This combination enables a secure and convenient authentication process across different platforms and devices without requiring passwords.
+
+\begin{algorithm}
+    \fontsize{10}{10}\selectfont
+    \caption{Handle User Registration}
+    \label{alg:registration}
+    \KwIn{username, role}
+    \KwOut{Registration status}
+    
+    \If{username is EMPTY \textbf{or} role is EMPTY}{
+        \textbf{Display:} ``Please enter a username and select a role.''\;
+        \textbf{Return}\;
+    }
+    Generate \textit{randomChallenge} using cryptography\;
+    Set \textit{publicKeyCredentialCreationOptions} as follows:\;
+    \Indp
+    \textbf{challenge}: \textit{randomChallenge}\;
+    \textbf{rp}: \{name: ``YourApp'', id: ``yourapp.com''\}\;
+    \textbf{user}: \{id: \textit{username}, name: \textit{username}, displayName: \textit{username}\}\;
+    \textbf{pubKeyCredParams}: [\{alg: -7, type: ``public-key''\}]\;
+    \textbf{timeout}: 60000\;
+    \textbf{attestation}: ``direct''\;
+    \Indm
+    \textbf{Try:} \\
+    \Indp Call {\small \texttt{navigator.credentials.create(\\publicKeyCredentialCreationOptions)}}\;
+    Store \textit{registrationData} in \textit{serverDatabase} (key pair, user info, role)\;
+    \textbf{Display:} ``Registration successful!''\;
+    \Indm
+    \textbf{Catch error:} \\
+    \Indp \textbf{Display:} ``Registration failed: '' + \textit{error.message}\;
+\end{algorithm}
+
+\subsection{Survey Management with Fluree and Role-Based Permissions}
+
+The schema shown in Fig.~\ref{fig:schema_flureeDB} depicts the relationships between key entities. It includes collections like question, response, user and auth, where users respond to questions linked to their authentication and roles. Other collections like ctx, fn and rule define contextual, functional, and rule-based configurations for database operations, respectively.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/schema-collection.png}
+    \caption{Schema-Questions and Responses Collection.}
+    \label{fig:schema_flureeDB}
+\end{figure}
+
+To ensure effective survey management, user roles and rules are clearly defined to allow individuals to perform their designated tasks securely. This approach enhances security by limiting unauthorized access and maintaining data integrity. Surveyors oversee surveys and manage questions as outlined in Algorithm~\ref{alg:surveyors-roles-rules}, while respondents are restricted to submitting responses, as detailed in Algorithm~\ref{alg:respondents-roles-rules}. This clear role distinction simplifies survey operations and improves the overall user experience.
+
+\begin{algorithm}
+    \fontsize{10}{10}\selectfont
+    \label{alg:surveyors-roles-rules}
+    \caption{Surveyor Role and Rules}
+    \KwIn{Define surveyor role and rules}
+    \KwOut{Surveyor role and associated rules}
+    Define user \texttt{Sam} with role \texttt{surveyor}\;
+    Define \texttt{surveyor} role with rules: 
+    \begin{itemize}
+        \item \texttt{surveyTransact}: Manage own surveys (\texttt{collection:survey,predicates: *})
+        \item \texttt{questionTransact}: Manage own questions (\texttt{collection:question,\\predicates:question/title, question/type, question/options})
+        \item \texttt{responseQuery}: View responses to own surveys (\texttt{collection:response,predicates:*})
+        \item \texttt{predicateTransact}: Manage predicates (\texttt{collection:\_predicate,predicates:*})
+    \end{itemize}
+\end{algorithm}
+    
+\begin{algorithm}
+    \fontsize{10}{10}\selectfont
+    \label{alg:respondents-roles-rules}
+    \caption{Respondent Role and Rules}
+    \KwIn{Define respondent role and rule}
+    \KwOut{Respondent role and associated rule}
+    Define users \texttt{Tom}, \texttt{Jerry} with role \texttt{respondent}\;
+    Define \texttt{respondent} role with rule:
+    \begin{itemize}
+        \item \texttt{responseTransact}: Submit own responses (\texttt{collection:response,predicates:*})
+    \end{itemize}
+\end{algorithm}
+    
+\subsection{Transformation and Transaction of SurveyJS Data to FlureeDB}
+
+The following Algorithm~\ref{alg:survey_transform} transforms SurveyJS data into a Fluree-compatible JSON format. It dynamically assigns unique IDs, maps question types such as multiple choice, short answer, and rating, and structures metadata like title, description, and surveyor. The transformed data is transacted to FlureeDB via a REST API, which utilizes JWT tokens for authorization. Error handling ensures that issues during transmission are logged and resolved.
+
+\begin{algorithm}
+    \fontsize{10}{10}\selectfont
+    \caption{Transform and Transact SurveyJSON to Fluree}
+    \label{alg:survey_transform}
+        \KwIn{The survey JSON object, jwtToken}
+        \KwOut{Transaction status}
+        
+        \textbf{Step 1: Transform Survey JSON}\;
+        Initialize an empty list \textit{TRANSFORMED\_JSON}\;
+        Create \textit{SURVEY\_OBJ} with the following fields:\;
+        \Indp
+        \textbf{\_id}: ``SURVEY\$1''\;
+        \textbf{title}: surveyJSON.title\;
+        \textbf{description}: surveyJSON.description\;
+        \textbf{surveyor}: DYNAMIC\_IDS.USER\_ID\;
+        \textbf{questions}: [List of question IDs]\;
+        \Indm
+        Add \textit{SURVEY\_OBJ} to \textit{TRANSFORMED\_JSON}\;
+        
+        \ForEach{element in surveyJSON.pages[0].elements}{
+            Create \textit{QUESTION\_OBJ} with:\;
+            \Indp
+            \textbf{\_id}: ``QUESTION\$'' + (INDEX + 1)\;
+            \textbf{title}: element.title\;
+            \textbf{type}: Assign based on the element type\;
+            \textbf{options}: Extract from the element (if applicable)\;
+            \Indm
+            Add \textit{QUESTION\_OBJ} to \textit{TRANSFORMED\_JSON}\;
+        }
+        \textbf{Step 2: Send Transformed Survey Data to Fluree}\;
+        Prepare a POST request with the following settings:\;
+        \Indp
+        URL: Fluree transact endpoint\;
+        Headers: 
+        \begin{itemize}
+            \item \textbf{Content-Type}: ``application/json''
+            \item \textbf{Authorization}: ``Bearer '' + jwtToken
+        \end{itemize}
+        Body: \textit{TRANSFORMED\_JSON}\;
+        \Indm
+    
+        Execute the POST request and handle responses:\;
+        \If{Request is successful}{
+            \textbf{Display:} ``Survey data sent successfully.''\;
+            \textbf{Return response data}\;
+        }
+        \Else{
+            \textbf{Display:} ``Error sending survey data to Fluree.''\;
+        }
+\end{algorithm}
+
+% Section 4: Implementation and Results
+\section{Implementation and Results}
+
+\subsection{dApp Frontend Using React}
+
+The React-based dApp allows users to create and participate in surveys while ensuring smooth integration with the proposed architecture and secure interactions with Fluree. Survey creators use the SurveyJS Builder to design schemas that are transformed into Fluree-compatible JSON and stored on the blockchain. Participants submit responses securely, and our "Insights" section employs ChartJS for data analytics and visualization of survey results, which are computed and powered by Fluree's inbuilt functions. FIDO2 passwordless authentication is implemented within the React dApp for secure login and registration, ensuring a seamless and secure user experience.
+
+\subsection{FIDO2 Authentication Process}
+
+The FIDO Alliance developed FIDO authentication standards based on public key cryptography, which are more secure than passwords and SMS OTPs, simpler for consumers to use, and easier for service providers to deploy and manage. FIDO Authentication enables password-only logins to be replaced with secure and fast login experiences across websites and apps \cite{ten}. It comprises two parts: the Web Authentication (WebAuthn) API and the Client to Authenticator Protocol (CTAP), both of which use protocols to create a secure authentication experience based on the device.
+
+During the registration process, a WebAuthn ID (Credential ID) is created. This unique, randomly generated identifier links the user’s public key to their account on the authentication server. The WebAuthn ID, along with metadata like the public key and authenticator type, is securely stored on the server. In login process, the server issues a cryptographic challenge which the device signs using its private key as shown in Fig.~\ref{fig:user_login}. The server then verifies the signature using the stored public key, ensuring that only the legitimate user can gain access.
+
+By implementing FIDO2, the survey system eliminates all the vulnerabilities associated with traditional password methods such as phishing, credential stuffing attacks, and weak or reused passwords, which often pose significant risks. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/fido2-user-login.png}
+    \caption{Handle User Login.}
+    \label{fig:user_login}
+\end{figure}
+
+    \subsection{SurveyJS: For Versatile Survey Creation and Responses Collection}
+
+    SurveyJS is a powerful library for designing and managing online surveys \cite{thirteen}. Its seamless integration with the frontend allows efficient data collection and management, making it a comprehensive solution for modern surveys. The data and user responses of the survey, including schemas, are in JSON format for easy processing and organized storage. Survey schema defines the structure, such as title and questions, in a hierarchical JSON layout. When submitted, it retrieves the "surveyID", checks if a file already exists, and appends new responses; if no file exists, it initializes a new JSON file. It provides seamless synchronization with the backend. The storage system ensures transformation of data into a Fluree-compatible format while preserving integrity for analytics and blockchain-based storage.
+
+    \subsection{Fluree Back-end}
+
+    The comparative analysis of various blockchains in Fig.~\ref{fig:blockchain_comparision} highlights Fluree as the only full-blockchain solution focused on general records management \cite{twelve}. This sets Fluree apart as a methodology that is not tied to any specific industry and can accommodate complete applications independently.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/blockchains-comparision.png}
+    \caption{Blockchain comparison.}
+    \label{fig:blockchain_comparision}
+\end{figure}
+
+Fluree integrates blockchain technology with a semantic graph database, providing secure, decentralized, and tamper-resistant data management. Its architecture includes an immutable private blockchain (FlureeDL) and a semantic graph database (FlureeDB), ensuring data integrity using SHA3-256 cryptographic hashing. SmartFunctions enforce customizable read/write permissions, while JSON-LD enables semantic data markup for interoperability. Fluree’s stateless, distributed design supports scalable, low-latency global reads with high concurrency. The time travel and point-in-time query functionalities make Fluree ideal for audit trails and regulatory compliance \cite{eleven}, while built-in identity management ensures data governance through role-based access control. This means an immutable ledger with advanced data provenance and semantic capabilities placed Fluree high in the echelons of a very powerful solution for applications that demand transparency, reliability, and scalability in data management.
+
+\subsection{Fluree Transactions}
+
+The results shown in Fig.~\ref{fig:respondent_transaction} confirm that user accountability is effectively implemented and maintained in the system. The transactional log reveals that Jerry, as a respondent, has successfully submitted his responses and signed them using his Fluree private key, which can be verified with his unique authorization ID, as shown in Fig.~\ref{fig:verify_respondent_transaction}. This demonstrates the system's robust role-based access control and ensures Jerry's accountability for his transactions.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/user-accountability.png}
+    \caption{Respondent transaction.}
+    \label{fig:respondent_transaction}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/user-accountability-verification.png}
+    \caption{Verify Respondent transaction.}
+    \label{fig:verify_respondent_transaction}
+\end{figure}
+
+This mechanism not only enforces user accountability but also enhances data integrity by linking each transaction with the appropriate user's authorization ID. These findings reflect the robustness of this architecture in maintaining secure and transparent operations on Fluree.
+
+\subsection{Statistical Analysis of the Survey Data Collected}
+
+The FlureeDB endpoints are connected to extract feedback data through queries as shown in Fig.~\ref{fig:insights_query} performing various operations. The processed data are mapped into ChartJS statistics and displayed as interactive charts. This facilitates clear statistical analysis, real-time data updates, and secure data retrieval, thereby improving the presentation of survey results.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/insights-query.png}
+    \caption{Query Structure for Survey Data Retrieval.}
+    \label{fig:insights_query}
+\end{figure}
+
+A survey was conducted to analyze water supply challenges, sources, and household purification practices. The results of 20 respondents and insights from Fig.~\ref{fig:insights_result} indicate that a significant proportion of participants face water supply issues daily.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\linewidth]{figures/graphs-&-charts.png}
+    \caption{Sample Survey Insights.}
+    \label{fig:insights_result}
+\end{figure}
+
+Table~\ref{table_differences} illustrates that, compared to conventional surveys, the proposed approach enhances security, decentralization, and data integrity. Key advancements include tamper-proof decentralized storage with FlureeDB, cryptographic and passwordless authentication of users using FIDO2, as well as non-repudiation features, which ensure that actions cannot be denied or disputed. These improvements contribute to increased transparency and trust. Advanced access controls were implemented, with role-based, rule-based, and relationship-based permissions to offer robust Authentication, Authorization, and Accountability (AAA).
+
+\begin{table*}[htbp]
+    \caption{Comparison of Methods}
+    \label{table_differences}
+    \begin{tabularx}{\textwidth}{|X|X|X|}
+    \hline
+    \multicolumn{1}{|c|}{\textbf{Comparator}} & \multicolumn{1}{c|}{\textbf{Traditional Methods}} & \multicolumn{1}{c|}{\textbf{Proposed Method}} \\
+    \hline
+    Authentication & Password-based Authentication & FIDO2 Passwordless authentication \\
+    \hline
+    Session Management & Cookie-based & Token based, JWT \\
+    \hline
+    Storage & Centralized databases & Blockchain-backed database, Fluree \\
+    \hline
+    Control & Centralized & Decentralized \\ 
+    \hline
+    Failure resilience & Single point of failure & Fault-tolerant, no single point of failure \\ 
+    \hline
+    Transparency & Limited & High \\ 
+    \hline
+    Data Privacy & Centralized data storage, vulnerable to breaches & Data is fragmented and distributed across decentralized nodes, improving privacy \\ 
+    \hline
+    Security & Susceptible to hacking, data breaches, and other risks related to centralization & Enhanced security with cryptographic methods, distributed trust, and blockchain immutability \\ 
+    \hline
+    Governance & Centralized authority with a few administrators & Governed by consensus protocols, ensuring more equitable control \\ 
+    \hline
+    Auditability & Audits can be manipulated by centralized authorities & Immutable blockchain logs ensure transparency and accountability \\ 
+    \hline
+    Non-repudiation & Links responses via IP/email (prone to spoofing) & Uses cryptographic signing for verifiable authenticity. \\
+    \hline
+    Time travel capabilities & No native version control or historical tracking & Immutable, time-stamped records with the ability to query past data \\ 
+    \hline
+    \end{tabularx}
+\end{table*}
+
+
+% Section 5: Conclusion and Future Work
+\section{Conclusion and Future Work}
+
+Our paper presents a novel approach to building secure and decentralized survey methodology by utilizing FIDO2 passwordless authentication and Fluree's blockchain-backed database. It directly addresses critical gaps in traditional survey systems that are dependent on authentication based mechanisms and face challenges in ensuring data integrity and user accountability. This strategy further meets the demand for decentralized and secure data storage, thereby mitigating potential risks linked to centralized data repositories. Future efforts will focus on enhancing system scalability by optimizing query execution strategies and expanding it to efficiently handle enterprise-level surveys. Integration of Natural Language Processing (NLP) and chatbot support to assist users in completing surveys and offer on-demand customer support for any challenges encountered. This application can also be expanded to other fields that require secure and user-friendly solutions.
+
+\begin{thebibliography}{00}
+    \bibitem{one} S. E. Çelik and V. Özkır, ``Survey System Using Blockchain for Scientific Research,'' \textit{Quantrade Journal of Complex Systems in Social Sciences}, vol. 3, no. 2, Fall 2021.
+    \bibitem{two} S. Gilda and M. Mehrotra, ``Blockchain for Student Data Privacy and Consent,'' in \textit{Proc. Int. Conf. Computer Communication and Informatics (ICCCI)}, Coimbatore, India, 2018, pp. 1–5, doi: https://doi.org/10.1109/ICCCI.2018.8441445.
+    \bibitem{three} S. Rasheed and S. Louca, ``A Blockchain-based Architecture for National Population Census,'' in \textit{Proc. of the International Conference on Electrical, Computer, Communications and Mechatronics Engineering (ICECCME 2023)}, Tenerife, Spain, Jul. 2023.
+    \bibitem{four} P. Petriv, I. Opirskyy, and N. Mazur, ``Modern Technologies of Decentralized Databases, Authentication, and Authorization Methods,'' \textit{CEUR Workshop Proceedings}, vol. 3826, pp. 60–71, 2024.
+    \bibitem{five} Nayak, M. S. D. P., and K. A. Narayan. ``Strengths and weaknesses of online surveys.'' \textit{technology 6}, no. 7 (2019): 0837-2405053138.
+    \bibitem{six} Laws, Liza. ``Fluree and Vitality Technet partner to shorten timelines in drug discovery,'' \textit{Global Pharma}, August 15, 2023. [Online]. Available: https://www.outsourcing-pharma.com/Article/2023/08/15/fluree-and-vitality-partner-to-drug-discovery-shorten-timelines/.
+    \bibitem{seven} K. Shkembi, P. Kochovski, T. G. Papaioannou, C. Barelle, and V. Stankovski, ``Semantic Web and blockchain technologies: Convergence, challenges and research trends,'' \textit{Journal of Web Semantics},  vol. 79, p. 100809, 2023. 
+    \bibitem{eight} E. Klieme, J. Wilke, N. van Dornick and C. Meinel, ``FIDOnuous: A FIDO2/WebAuthn Extension to Support Continuous Web Authentication,'' \textit{2020 IEEE 19th International Conference on Trust, Security and Privacy in Computing and Communications (TrustCom)}, Guangzhou, China, 2020, pp. 1857-1867, doi: https://doi.org/10.1109/TrustCom50675.2020.00254.
+    \bibitem{nine} Ravilla, Harshavardhan, Rishi Sayal, and Pooja Kulkarni. ``Study and Analysis of FIDO2 Passwordless Web Authentication,'' \textit{In International Conference on Advances in Computational Intelligence and Informatics}, pp. 375-386, Singapore: Springer Nature Singapore, 2023.
+    \bibitem{ten} FIDO Alliance, ``FIDO2: Web Authentication.'' [Online]. Available: https://fidoalliance.org/fido2/.
+    \bibitem{eleven} K. Doubleday, ``Time Traveling with Fluree,'' Fluree Blog, Jul. 8, 2021. [Online]. Available: https://flur.ee/fluree-blog/time-traveling-with-fluree/.
+    \bibitem{twelve} Fluree, ``How Fluree Makes Blockchain Usable.'' [Online]. Available: https://www.slideshare.net/slideshow/how-fluree-makes-blockchain-usable/122574012.
+    \bibitem{thirteen} SurveyJS, ``Documentation'', SurveyJS. [Online]. Available: https://surveyjs.io/documentation.
+    \bibitem{fourteen} Yubico, ``YubiKey: FIDO-supported hardware security key,'' Yubico. [Online]. Available: https://www.yubico.com.
+    \bibitem{fifteen} R. Jain and V. Sarasvathi, ``Profile Verification Using Blockchain,'' in \textit{Applied Soft Computing and Communication Networks}, S. M. Thampi, J. Lloret Mauri, X. Fernando, R. Boppana, S. Geetha, and A. Sikora, Eds. Singapore: Springer Singapore, 2021, pp. 57–73.
+\end{thebibliography}
+
+\end{document}

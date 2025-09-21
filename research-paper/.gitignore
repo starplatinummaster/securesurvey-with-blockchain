@@ -1,0 +1,22 @@
+# ignore all
+*
+
+# unignore all with extensions
+!*.*
+
+# unignore all dirs
+!*/
+
+# unignore files
+!Justfile
+
+# ignore dirs
+
+# ignore files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.pdf
+*.synctex.gz

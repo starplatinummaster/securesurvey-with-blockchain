@@ -1,0 +1,13 @@
+set positional-arguments := true
+
+@default:
+    just --list
+
+clean:
+    latexmk -c
+
+build:
+    latexmk capstone
+
+pdf file:
+    latexmk {{file}}
