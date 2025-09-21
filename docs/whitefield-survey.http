@@ -1,0 +1,664 @@
+@survey_url = http://localhost:8090
+
+###
+@ledger_network = whitefield
+@ledger_id = {{ledger_network}}/water-crisis
+
+###
+@transact_url = {{survey_url}}/fdb/{{ledger_id}}/transact
+@query_url = {{survey_url}}/fdb/{{ledger_id}}/query
+
+###
+# @name health_get
+GET {{survey_url}}/fdb/health
+
+###
+# @name ledgers_list
+GET {{survey_url}}/fdb/ledgers
+
+###
+# @name ledger_create
+POST {{survey_url}}/fdb/new-ledger
+Content-Type: application/json
+
+{
+    "ledger/id": "{{ledger_id}}"
+}
+
+###
+# @name collections_create
+# root user - build schema - collections & predicates
+POST {{transact_url}}
+Content-Type: application/json
+
+[
+    { 
+        "_id": "_collection",
+        "name": "survey",
+        "doc": "A collection to hold user surveys",
+        "version": 1.0
+    },
+    {
+        "_id": "_collection",
+        "name": "question",
+        "doc": "A collection to hold questions",
+        "version": 1.0
+    },
+    {
+        "_id": "_collection",
+        "name": "response",
+        "doc": "A collection to hold responses",
+        "version": 1.0
+    },
+    {
+        "_id": "_predicate",
+        "name": "survey/title",
+        "doc": "Title of the survey.",
+        "type": "string"
+    },
+    {
+        "_id": "_predicate",
+        "name": "survey/description",
+        "doc": "Description of the survey.",
+        "type": "string"
+    },
+    {
+        "_id": "_predicate",
+        "name": "survey/surveyor",
+        "type": "ref",
+        "restrictCollection": "_user"
+    },
+    {
+        "_id": "_predicate",
+        "name": "survey/questions",
+        "doc": "List of questions",
+        "type": "string"
+    },
+    {
+        "_id": "_predicate",
+        "name": "question/title",
+        "doc": "Title of the question.",
+        "type": "string",
+        "index": true
+    },
+    {
+        "_id": "_predicate",
+        "name": "question/type",
+        "doc": "Reference to type of the question.",
+        "type": "string"
+    },
+    {
+        "_id": "_predicate",
+        "name": "question/options",
+        "doc": "List of options for MCQ questions.",
+        "type": "string",
+        "multi": true
+    },
+    {
+        "_id": "_predicate",
+        "name": "response/answer",
+        "doc": "Response of participant.",
+        "type": "string"
+    },
+    {
+        "_id": "_predicate",
+        "name": "response/rating",
+        "doc": "Rating from participant.",
+        "type": "double"
+    },
+    {
+        "_id": "_predicate",
+        "name": "response/questions",
+        "doc": "List of responses associated with the question",
+        "type": "ref",
+        "restrictCollection": "question"
+    },
+	{
+        "_id": "_predicate",
+        "name": "response/respondent",
+        "type": "ref",
+        "restrictCollection": "_user"
+    }
+]
+
+###
+# @name surveyor_create
+# add surveyor - user, auth, role, rule
+POST {{transact_url}}
+Content-Type: application/json
+
+[
+    {
+        "_id": "_user$1",
+        "username": "Sam",
+        "roles": ["_role$surveyor"]
+    },
+    {
+        "_id": "_role$surveyor",
+        "id": "surveyor",
+        "doc": "Role for user who create survey and its questions",
+        "rules": [
+            "_rule$surveyTransact",
+            "_rule$questionTransact",
+            "_rule$responseQuery",
+            "_rule$predicateTransact"
+        ]
+    },
+    {
+        "_id": "_rule$surveyTransact",
+        "id": "surveyTransact",
+        "doc": "Create, update, and manage his/her survey",
+        "fns": [["_fn/name", "true"]],
+        "ops": ["transact"],
+        "collection": "survey",
+        "predicates": ["*"]
+    },
+    {
+        "_id": "_rule$questionTransact",
+        "id": "questionTransact",
+        "doc": "Create, update, and manage his/her questions",
+        "fns": [["_fn/name", "true"]],
+        "ops": ["transact"],
+        "collection": "question",
+        "predicates": ["question/title","question/type","question/options"]
+    },
+    {
+        "_id": "_rule$predicateTransact",
+        "id": "predicateTransact",
+        "doc": "Create or modify predicates for his/her survey",
+        "fns": [["_fn/name", "true"]],
+        "ops": ["transact"],
+        "collection": "_predicate",
+        "predicates": ["*"]
+    },
+    {
+        "_id": "_rule$responseQuery",
+        "id": "surveyorResponseQuery",
+        "doc": "View responses submitted by the respondants to his/her survey",
+        "fns": [["_fn/name", "true"]],
+        "ops": ["query"],
+        "collection": "response",
+        "predicates": ["*"]
+    }
+]
+
+# NOTE:
+# =====
+# Step-1: Add/Transact list of users (both surveyor & responsdents) taking part in the survey as shown in "surveyor create" block and "respondents_create" block
+# Step-2: For each user perform 2 steps
+    # A. credential generate - takes "user: username" & "password: FIDO's Auth ID of the user". Note username should be already present in the _user collection for this step to be successful. Therefore, perform step-1 first and then this step. 
+        # -> This will generate a JWT token as response
+
+    # B. login of user - use the JWT token from response in (1.) in the header "Authorization: Bearer <JWT-token-from-step-A>" and use the same "field:value" pairs for "user & password" for successful login.
+        # -> This will generate another JWT token as response, use this token in header for making this user's specific transaction/query operation.
+
+# Step-3: On performing any request, kindly check the Authorization header requirement, hover over the variable to view the token (this token is from step-2 B part response).
+    # -> After confirming the token, send the request.
+# =======
+
+###
+# credentials generate - Sam
+# @name credentials_sam
+POST {{survey_url}}/fdb/{{ledger_id}}/pw/generate
+Content-Type: application/json
+
+{
+    "password":"mmbpUv9srSasncMHOByqnDA-FsWZv9pfYRPzt_FXEuY",
+    "user": "Sam"
+}
+
+###
+@token_sam = {{credentials_sam.response.body.$}}
+
+###
+# surveyor password login using his/her JWT token
+# @name login_sam
+POST {{survey_url}}/fdb/{{ledger_id}}/pw/login
+Content-Type: application/json
+Authorization: Bearer {{token_sam}}
+
+{
+    "password":"mmbpUv9srSasncMHOByqnDA-FsWZv9pfYRPzt_FXEuY", 
+    "user": "Sam"
+}
+
+###
+@login_token_sam = {{login_sam.response.body.$}}
+
+###
+# query - view surveyor
+# selecusers
+# @name users_surveyor
+POST {{query_url}}
+Content-Type: application/json 
+
+{
+    "select": ["username"],
+    "from": "_user"
+}
+
+
+###
+@sam_id = {{users_surveyor.response.body.$.[0]._id}}
+
+###
+# create survey & questions -> Perform this step on html file if you are trying from the web on survey button.
+POST {{transact_url}}
+Content-Type: application/json
+Authorization: Bearer {{login_token_sam}}
+
+[
+    {
+        "_id": "survey$1",
+        "title": "Whitefield Water Crisis",
+        "description": "Aim to understand the impact of the ongoing water crisis in Whitefield, Bengaluru, and gather residents' opinions and experiences",
+        "surveyor": {{sam_id}},
+        "questions": [
+            "question$1",
+            "question$2",
+            "question$3",
+            "question$4",
+            "question$5",
+            "question$6",
+            "question$7",
+            "question$8"
+        ]
+    },
+    {
+        "_id": "question$1",
+        "title": "How satisfied are you with the current water supply in your area?",
+        "type": "rating"
+    },
+    {
+        "_id": "question$2",
+        "title": "How often do you face water supply issues (e.g., shortage, cuts)?",
+        "type": "mcq",
+        "options": ["Every day","Several times a week","Once a week","Rarely","Never"]
+    },
+    {
+        "_id": "question$3",
+        "title": "What is your primary source of water?",
+        "type": "mcq",
+        "options": ["Municipal Supply","Borewell","Water Tankers"]
+    },
+    {
+        "_id": "question$4",
+        "title": "Do you use a water purifier in your household?",
+        "type": "mcq",
+        "options": ["Yes","No"]
+    },
+    {
+        "_id": "question$5",
+        "title": "How has the water crisis affected your daily life or business operations?",
+        "type": "short_answer"
+    },
+    {
+        "_id": "question$6",
+        "title": "Suggestions for short-term solutions ?",
+        "type": "short_answer"
+    },
+    {
+        "_id": "question$7",
+        "title": "Suggestions for long-term solutions ?",
+        "type": "short_answer"
+    },
+    {
+        "_id": "question$8",
+        "title": "On a scale of 1 to 10, how do you rate us ?",
+        "type": "int"
+    }
+]
+
+###
+# add respondents
+# @name respondents_create
+POST {{transact_url}}
+Content-Type: application/json 
+
+[
+    {
+        "_id": "_user$2",
+        "username": "Tom",
+        "roles": ["_role$respondent"]
+    },
+    {
+        "_id": "_user$3",
+        "username": "Jerry",
+        "roles": ["_role$respondent"]
+    },
+    {
+        "_id": "_role$respondent",
+        "id": "respondent",
+        "doc": "Role for users who can only submit and view his/her responses to surveys",
+        "rules": [
+            "_rule$responseTransact"
+        ]
+    },
+    {
+        "_id": "_rule$responseTransact",
+        "id": "responseTransact",
+        "doc": "Submit his/her responses to the survey",
+        "ops": ["transact"],
+        "collection": "response",
+        "collectionDefault": true,
+        "fns": [["_fn/name", "true"]],
+        "predicates": ["*"]
+    }
+]
+
+###
+# credentials generate - Tom
+# @name credentials_tom
+POST {{survey_url}}/fdb/{{ledger_id}}/pw/generate
+Content-Type: application/json
+
+{
+    "password":"mmbpUv9srSasncMHOByqnDA-FsWZv9pfYRPzt_FXEUY", 
+    "user": "Tom"
+}
+
+###
+@token_tom = {{credentials_tom.response.body.$}}
+
+###
+# surveyor password login using his/her JWT token
+# @name login_tom
+POST {{survey_url}}/fdb/{{ledger_id}}/pw/login
+Content-Type: application/json
+Authorization: Bearer {{token_tom}}
+
+{
+    "password":"mmbpUv9srSasncMHOByqnDA-FsWZv9pfYRPzt_FXEUY", 
+    "user": "Tom"
+}
+
+###
+@login_token_tom = {{login_tom.response.body.$}}
+
+###
+# credentials generate - Jerry
+# @name credentials_jerry
+POST {{survey_url}}/fdb/{{ledger_id}}/pw/generate
+Content-Type: application/json
+
+{
+    "password":"mmbpUv9srSasncMHOByqnDA-FsWZv9pfYRPzt_FXEuy",
+    "user": "Jerry"
+}
+
+###
+@token_jerry = {{credentials_jerry.response.body.$}}
+
+###
+# surveyor password login using his/her JWT token
+# @name login_jerry
+POST {{survey_url}}/fdb/{{ledger_id}}/pw/login
+Content-Type: application/json
+Authorization: Bearer {{token_jerry}}
+
+{
+    "password":"mmbpUv9srSasncMHOByqnDA-FsWZv9pfYRPzt_FXEuy",
+    "user": "Jerry"
+}
+
+###
+@login_token_jerry = {{login_jerry.response.body.$}}
+
+###
+#selectparticipants1
+# query - view all users 
+# @name users_respondents
+POST {{query_url}}
+Content-Type: application/json 
+
+{
+    "select": ["username"],
+    "from": "_user"
+}
+
+###
+@tom_id = {{users_respondents.response.body.$.[1]._id}}
+@jerry_id = {{users_respondents.response.body.$.[0]._id}}
+
+###
+# @name view_survey
+POST {{query_url}}
+Content-Type: application/json
+
+{
+    "select": ["*"],
+    "from": "survey"
+}
+
+@survey_id = {{view_survey.response.body.$.[0]._id}}
+
+###
+#select questions and id
+# @name view_questions
+POST {{query_url}}
+Content-Type: application/json
+
+{
+    "select": ["*"],
+    "from": "question"
+}
+
+###
+@question_satisfaction_rating = {{view_questions.response.body.$.[7]._id}}
+@question_supply_issues = {{view_questions.response.body.$.[6]._id}}
+@question_primary_water_source = {{view_questions.response.body.$.[5]._id}}
+@question_water_purifier_usage = {{view_questions.response.body.$.[4]._id}}
+@question_crisis_impact = {{view_questions.response.body.$.[3]._id}}
+@question_short_term_suggestions = {{view_questions.response.body.$.[2]._id}}
+@question_long_term_suggestion = {{view_questions.response.body.$.[1]._id}}
+@question_overall_rating = {{view_questions.response.body.$.[0]._id}}
+
+# NOTE
+# =====
+# Consider 2 collections (tables) - response & question
+# In the "response collection", there is a predicate (column) called "questions" , which is establishing a foreign-key-like many-to-one relationship with the "question collection". As each question can have many responses from respective respondents.
+# =====
+
+###
+# populate response - Tom respondent -> Perform this step on html file if you are trying from the web on response button.
+POST {{transact_url}}
+Content-Type: application/json
+Authorization: Bearer {{login_token_tom}}
+
+[
+    {
+        "_id": "response$1",
+        "answer": "5",
+        "respondent": {{tom_id}},
+        "questions": {{question_satisfaction_rating}}
+    },
+    {
+        "_id": "response$2",
+        "answer": "Once a week",
+        "respondent": {{tom_id}},
+        "questions": {{question_supply_issues}}
+    },
+    {
+        "_id": "response$3",
+        "answer": "Municipal Supply",
+        "respondent": {{tom_id}},
+        "questions": {{question_primary_water_source}}
+    },
+    {
+        "_id": "response$4",
+        "answer": "Yes",
+        "respondent": {{tom_id}},
+        "questions": {{question_water_purifier_usage}}
+    },
+    {
+        "_id": "response$5",
+        "answer": "Slight decrease in my daily routine productivity",
+        "respondent": {{tom_id}},
+        "questions": {{question_crisis_impact}}
+    },
+    {
+        "_id": "response$6",
+        "answer": "Frequent and sufficient supply of water on a daily basis",
+        "respondent": {{tom_id}},
+        "questions": {{question_short_term_suggestions}}
+    },
+    {
+        "_id": "response$7",
+        "answer": "Higher storage & maintenance capacity and timely supply of water on a need basis",
+        "respondent": {{tom_id}},
+        "questions": {{question_long_term_suggestion}}
+    },
+    {
+        "_id": "response$8",
+        "rating": "6",
+        "respondent": {{tom_id}},
+        "questions": {{question_overall_rating}}
+    }
+]
+
+###
+# populate response - Jerry respondent
+POST {{transact_url}}
+Content-Type: application/json
+Authorization: Bearer {{login_token_jerry}}
+
+[
+    {
+        "_id": "response$1",
+        "answer": "1",
+        "respondent": {{jerry_id}},
+        "questions": {{question_satisfaction_rating}}
+    },
+    {
+        "_id": "response$2",
+        "answer": "Every day",
+        "respondent": {{jerry_id}},
+        "questions": {{question_supply_issues}}
+    },
+    {
+        "_id": "response$3",
+        "answer": "Water Tankers",
+        "respondent": {{jerry_id}},
+        "questions": {{question_primary_water_source}}
+    },
+    {
+        "_id": "response$4",
+        "answer": "Yes",
+        "respondent": {{jerry_id}},
+        "questions": {{question_water_purifier_usage}}
+    },
+    {
+        "_id": "response$5",
+        "answer": "Huge delay and affecting my daily routine",
+        "respondent": {{jerry_id}},
+        "questions": {{question_crisis_impact}}
+    },
+    {
+        "_id": "response$6",
+        "answer": "Frequent supply of water tanker in our area required",
+        "respondent": {{jerry_id}},
+        "questions": {{question_short_term_suggestions}}
+    },
+    {
+        "_id": "response$7",
+        "answer": "Backup water tankers required in harsh weather situations and supply of more water in tankers in extreme weather conditions.",
+        "respondent": {{jerry_id}},
+        "questions": {{question_long_term_suggestion}}
+    },
+    {
+        "_id": "response$8",
+        "rating": "8",
+        "respondent": {{jerry_id}},
+        "questions": {{question_overall_rating}}
+    }
+]
+
+###
+# list all responses - query by surveyor (Sam) 
+POST {{query_url}}
+Content-Type: application/json 
+Authorization: Bearer {{login_token_sam}}
+
+{
+    "select": ["*"],
+    "from": "response"
+}
+
+###
+# list all responses - query by root 
+POST {{query_url}}
+Content-Type: application/json 
+
+{
+    "select": ["*"],
+    "from": "response",
+    "where": "response/respondent = {{jerry_id}}"
+}
+
+### 
+# block query
+POST {{survey_url}}/fdb/{{ledger_id}}/block
+Content-Type: application/json 
+
+{
+    "block": 11
+}
+
+### 
+# block range query
+POST {{survey_url}}/fdb/{{ledger_id}}/block
+Content-Type: application/json 
+
+{
+    "block": [1,9]
+}
+
+### 
+# history query
+GET {{survey_url}}/fdb/{{ledger_id}}/history
+Content-Type: application/json 
+
+{
+    "history": ["question/title","How satisfied are you with the current water supply in your area?"],
+    "block": [1,15],
+    "prettyPrint": true
+}
+
+### 
+# analytical query - average rating of respondents out of 10 (quality measure - overall platform & survey experience rating)
+GET {{query_url}}
+Content-Type: application/json
+
+{
+    "select": ["(avg ?nums)"],
+    "where": [["?response", "response/rating", "?nums"]]
+}
+
+###
+# analytical query - get responses for a particular question (short answer based)
+GET {{query_url}}
+Content-Type: application/json 
+
+{
+    "select": ["response/answer"],
+    "from": "response",
+    "where": "response/questions = {{question_long_term_suggestion}}"
+}
+
+###
+# analytical query - get responses for each option count distinct (mcq based)
+# every day - 1
+# once a week - 1
+
+GET {{query_url}}
+Content-Type: application/json 
+
+{
+  "selectDistinct": "(count (distinct ?response))",
+  "from": "response",
+  "where": [
+    ["?response", "response/questions", {{question_supply_issues}}],
+    ["?response", "response/answer", "?answer"]
+  ],
+  "groupBy": ["?answer"]
+}

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey and Response JSON Converter</title>
+</head>
+
+<body>
+    <button id="convertSurveyButton">Convert and Send Survey JSON</button>
+    <button id="convertResponseButton">Convert and Send Response JSON</button>
+
+    <script>
+        // Survey JSON
+        const surveyJSON = {
+            title: "Whitefield Water Crisis",
+            description: "This survey aims to understand the impact of the ongoing water crisis in Whitefield, Bengaluru, and gather residents' opinions and experiences.",
+            pages: [
+                {
+                    name: "page1",
+                    elements: [
+                        {
+                            type: "rating",
+                            name: "water_supply_satisfaction",
+                            title: "How satisfied are you with the current water supply in your area?",
+                            isRequired: true,
+                            minRateDescription: "Very Unsatisfied",
+                            maxRateDescription: "Very Satisfied",
+                            rateMax: 5,
+                        },
+                        {
+                            type: "radiogroup",
+                            name: "frequency_of_water_issues",
+                            title: "How often do you face water supply issues (e.g., shortage, cuts)?",
+                            isRequired: true,
+                            choices: ["Every day", "Several times a week", "Once a week", "Rarely", "Never"],
+                        },
+                        {
+                            type: "dropdown",
+                            name: "primary_water_source",
+                            title: "What is your primary source of water?",
+                            isRequired: true,
+                            choices: ["Municipal Supply", "Borewell", "Water Tankers", "Other (Please specify)"],
+                        },
+                        {
+                            type: "boolean",
+                            name: "use_of_water_purifier",
+                            title: "Do you use a water purifier in your household?",
+                            isRequired: true,
+                        },
+                        {
+                            type: "comment",
+                            name: "impact_of_crisis",
+                            title: "How has the water crisis affected your daily life or business operations?",
+                            isRequired: false,
+                            rows: 4,
+                        },
+                        {
+                            type: "multipletext",
+                            name: "suggestions_for_improvement",
+                            title: "Do you have any suggestions on how the water crisis in Whitefield can be resolved?",
+                            isRequired: false,
+                            items: [
+                                { name: "short_term_solutions", title: "Short-term Solutions" },
+                                { name: "long_term_solutions", title: "Long-term Solutions" },
+                            ],
+                        },
+                                        {
+                            type: "rating",
+                            name: "Rate US",
+                            title: "On a scale of 1 to 10, how do you rate us?",
+                            isRequired: true,
+                            minRateDescription: "Very Unsatisfied",
+                            maxRateDescription: "Very Satisfied",
+                            rateMax: 10,
+                        },
+                    ],
+                },
+            ],
+        };
+
+        // Initial Response JSON
+        const responseJSON = {
+            water_supply_satisfaction: 5,
+            frequency_of_water_issues: "Once a week",
+            primary_water_source: "Municipal Supply",
+            use_of_water_purifier: true,
+            impact_of_crisis: "Slight decrease in my daily routine productivity",
+            suggestions_for_improvement: {
+                short_term_solutions: "Frequent and sufficient supply of water on a daily basis",
+                long_term_solutions: "Higher storage & maintenance capacity and timely supply of water on a need basis"
+            },
+            "Rate US": 9
+        };
+
+        // respondent ID
+        const tom_id = 87960930223082;
+
+        // surveyor ID
+        const sam_id = 87960930223081;
+
+        // Transform Survey JSON function
+        function transformSurveyJSON(surveyJSON) {
+            const transformedJSON = [];
+            transformedJSON.push({
+                "_id": "survey$1",
+                "title": surveyJSON.title,
+                "description": surveyJSON.description,
+                "surveyor": sam_id,
+                "questions": ["question$1", "question$2", "question$3", "question$4", "question$5", "question$6", "question$7", "question$8"]
+            });
+
+            surveyJSON.pages[0].elements.forEach((element, index) => {
+                let questionObj = {
+                    "_id": `question$${index + 1}`,
+                    "title": element.title,
+                };
+
+                if (element.type === "rating") {
+                    questionObj.type = "rating";
+                } else if (element.type === "radiogroup" || element.type === "dropdown") {
+                    questionObj.type = "mcq";
+                    questionObj.options = element.choices || ["Yes", "No"];
+                } else if (element.type === "boolean") {
+                    questionObj.type = "mcq";
+                    questionObj.options = ["Yes", "No"];
+                } else if (element.type === "comment" || element.type === "multipletext") {
+                    questionObj.type = "short_answer";
+                }
+            });
+
+            return transformedJSON;
+        }
+
+        // question IDs 
+        const question_satisfaction_rating = 369435906932736
+        const question_supply_issues = 369435906932737
+        const question_primary_water_source = 369435906932738
+        const question_water_purifier_usage = 369435906932739
+        const question_crisis_impact = 369435906932740
+        const question_short_term_suggestions = 369435906932741
+        const question_long_term_suggestion = 369435906932742
+        const question_overall_rating = 369435906932743
+
+        // Transform Response JSON function
+        function transformResponseJSON(responseJSON) {
+            return [
+                { "_id": "response$1", "answer": responseJSON.water_supply_satisfaction.toString(), "respondent": tom_id, "questions": question_satisfaction_rating },
+                { "_id": "response$2", "answer": responseJSON.frequency_of_water_issues, "respondent": tom_id, "questions": question_supply_issues },
+                { "_id": "response$3", "answer": responseJSON.primary_water_source, "respondent": tom_id, "questions": question_primary_water_source },
+                { "_id": "response$4", "answer": responseJSON.use_of_water_purifier ? "Yes" : "No", "respondent": tom_id, "questions": question_water_purifier_usage },
+                { "_id": "response$5", "answer": responseJSON.impact_of_crisis, "respondent": tom_id, "questions": question_crisis_impact },
+                { "_id": "response$6", "answer": responseJSON.suggestions_for_improvement.short_term_solutions, "respondent": tom_id, "questions": question_short_term_suggestions },
+                { "_id": "response$7", "answer": responseJSON.suggestions_for_improvement.long_term_solutions, "respondent": tom_id, "questions": question_long_term_suggestion },
+                { "_id": "response$8", "rating": responseJSON.overall_rating, "respondent": tom_id, "questions": question_overall_rating }
+            ];
+        }
+
+        // Send JSON data to endpoint function
+        async function sendToEndpoint(jsonData, token) {
+            const survey_url = "http://localhost:8090";
+            const ledger_network = "whitefield";
+            const ledger_id = `${ledger_network}/water-crisis`;
+            const transact_url = `${survey_url}/fdb/${ledger_id}/transact`;
+
+            try {
+                const response = await fetch(transact_url, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify(jsonData)
+                });
+
+                if (response.ok) {
+                    console.log("Data sent successfully:", await response.json());
+                } else {
+                    console.error("Error sending data:", response.statusText);
+                }
+            } catch (error) {
+                console.error("Network error:", error);
+                alert("An error occurred while saving your response to Fluree.", error);
+            }
+        }
+
+        // Button event listeners
+        //survey creation
+        document.getElementById("convertSurveyButton").addEventListener("click", () => {
+            const transformedSurveyJSON = transformSurveyJSON(surveyJSON);
+            console.log("Transformed Survey JSON:", transformedSurveyJSON);
+            alert("created survey");
+            sendToEndpoint(transformedSurveyJSON, "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ3aGl0ZWZpZWxkL3dhdGVyLWNyaXNpcyIsInN1YiI6IlRlejl1TGtLeFdrZkI1Q1JNdjFwdWRBcjhXQ2s1VkJHTlhVIiwiZXhwIjoxNzYyNjI4MjgzMzA4LCJpYXQiOjE3MzEwOTIyODMzMDgsInByaSI6ImM3NDAwNTFlYjQ1OTlkNDQ1YmQzZmUyM2I3ZjRlZTUwNmI4NDczODk2MjVkYTVhZDhmZTMxMjA5NjU0NWE5NWRmNjc4ODI3YTRhYmI2NjhjZTRlOTI2NzNkZjBlMjNmMTg5MDY4NDJjYzczMjRiMDZiNGE0MmRhNWYxMjM2NDU5ZjI1ZTIzZGNmZTllOTkzNWY2ZWJhM2Y0NDg4OTljZjAifQ.tv3Cre2PbW99Q2CNC4evM55RJzFbUe5tS9iNQiYOLxs");
+        });
+        //survey respondent
+        document.getElementById("convertResponseButton").addEventListener("click", () => {
+            const transformedResponseJSON = transformResponseJSON(responseJSON);
+            console.log("Transformed Response JSON:", transformedResponseJSON);
+            alert("sent responses");
+            sendToEndpoint(transformedResponseJSON, "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJ3aGl0ZWZpZWxkL3dhdGVyLWNyaXNpcyIsInN1YiI6IlRlejl1TGtLeFdrZkI1Q1JNdjFwdWRBcjhXQ2s1VkJHTlhVIiwiZXhwIjoxNzYyNjI4MjgzMzA4LCJpYXQiOjE3MzEwOTIyODMzMDgsInByaSI6ImM3NDAwNTFlYjQ1OTlkNDQ1YmQzZmUyM2I3ZjRlZTUwNmI4NDczODk2MjVkYTVhZDhmZTMxMjA5NjU0NWE5NWRmNjc4ODI3YTRhYmI2NjhjZTRlOTI2NzNkZjBlMjNmMTg5MDY4NDJjYzczMjRiMDZiNGE0MmRhNWYxMjM2NDU5ZjI1ZTIzZGNmZTllOTkzNWY2ZWJhM2Y0NDg4OTljZjAifQ.tv3Cre2PbW99Q2CNC4evM55RJzFbUe5tS9iNQiYOLxs");
+        });
+    </script>
+</body>
+</html>

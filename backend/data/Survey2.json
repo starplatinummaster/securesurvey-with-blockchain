@@ -1,0 +1,10 @@
+[
+  {
+    "importance_of_lakes": 4,
+    "awareness_of_lake_disappearance": "Very aware",
+    "causes_of_lake_disappearance": [
+      "Other (Please specify)"
+    ],
+    "willingness_to_support_conservation": false
+  }
+]

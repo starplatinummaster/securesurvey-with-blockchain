@@ -1,0 +1,17 @@
+[
+  {
+    "awareness_of_issue": true,
+    "concern_level": 2,
+    "health_impacts": {
+      "issue1": "1",
+      "issue2": "2",
+      "issue3": "3"
+    },
+    "water_source": "Borewell",
+    "contamination_sources": "idk",
+    "action_taken": [
+      "Contacting local authorities",
+      "Participating in community awareness programs"
+    ]
+  }
+]

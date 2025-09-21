@@ -1,0 +1,494 @@
+[
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Several times a week",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "yes, spoiling my daily routine",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "need more borewells with water",
+      "long_term_solutions": "fix broken borewells in our area"
+    },
+    "rate_us": 9
+  },
+  {
+    "water_supply_satisfaction": 4,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "hi test",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "short ans",
+      "long_term_solutions": "llllllllllllllllllllllllllllllllllll"
+    },
+    "rate_us": 3
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Several times a week",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "Yes a lot",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "more borewells",
+      "long_term_solutions": "water purifier supply & management"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 4,
+    "frequency_of_water_issues": "Rarely",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "nice, not much",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "all good",
+      "long_term_solutions": "more assistance in terms of crisis"
+    },
+    "rate_us": 5
+  },
+  {
+    "water_supply_satisfaction": 3,
+    "frequency_of_water_issues": "Once a week",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "sometimes",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "haha",
+      "long_term_solutions": "yaay"
+    },
+    "rate_us": 2
+  },
+  {
+    "water_supply_satisfaction": 1,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "big",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "get more borewells",
+      "long_term_solutions": "need proper maintenance"
+    },
+    "rate_us": 3
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Several times a week",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "very big",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "aaaaaa",
+      "long_term_solutions": "bbbbbbbbbbbbbb"
+    },
+    "rate_us": 6
+  },
+  {
+    "water_supply_satisfaction": 3,
+    "frequency_of_water_issues": "Once a week",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "sfasd",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "asdffsd",
+      "long_term_solutions": "ererere"
+    },
+    "rate_us": 9
+  },
+  {
+    "water_supply_satisfaction": 4,
+    "frequency_of_water_issues": "Rarely",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "asdfcc",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "ttt",
+      "long_term_solutions": "hhhhhhhhhhhh"
+    },
+    "rate_us": 10
+  },
+  {
+    "water_supply_satisfaction": 5,
+    "frequency_of_water_issues": "Never",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "geerrr",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "hello",
+      "long_term_solutions": "ccccccccccccccccccc"
+    },
+    "rate_us": 10
+  },
+  {
+    "water_supply_satisfaction": 3,
+    "frequency_of_water_issues": "Once a week",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "asd",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "eerer",
+      "long_term_solutions": "ljsdkfle"
+    },
+    "rate_us": 6
+  },
+  {
+    "water_supply_satisfaction": 3,
+    "frequency_of_water_issues": "Once a week",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "dfd",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "eg",
+      "long_term_solutions": "gggg"
+    },
+    "rate_us": 9
+  },
+  {
+    "water_supply_satisfaction": 4,
+    "frequency_of_water_issues": "Once a week",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "css",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "ww",
+      "long_term_solutions": "ggggg"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "delay in my daily routine",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "need more borewells",
+      "long_term_solutions": "proper management and maintenance on timely on demand basis"
+    },
+    "rate_us": 10
+  },
+  {
+    "water_supply_satisfaction": 5,
+    "frequency_of_water_issues": "Rarely",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "yes, a lot in time - time wasteage",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "need on time supply and support",
+      "long_term_solutions": "backup borewells in our area"
+    },
+    "rate_us": 4
+  },
+  {
+    "water_supply_satisfaction": 4,
+    "frequency_of_water_issues": "Rarely",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "delay in daily routine",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "need more timely support in water supply",
+      "long_term_solutions": "on demand service in case of water crisis in my street"
+    },
+    "rate_us": 10
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "yes a lot",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "need more quick response from the team of water suppy in our street",
+      "long_term_solutions": "more borewells needed on time and on demand"
+    },
+    "rate_us": 7
+  },
+  {
+    "water_supply_satisfaction": 1,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "Yes",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "need borewells",
+      "long_term_solutions": "backup support of water supply"
+    },
+    "rate_us": 10
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Several times a week",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "yes",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "a",
+      "long_term_solutions": "aaa"
+    },
+    "rate_us": 9
+  },
+  {
+    "water_supply_satisfaction": 3,
+    "frequency_of_water_issues": "Once a week",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "a",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "aa",
+      "long_term_solutions": "aaaa"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 4,
+    "frequency_of_water_issues": "Rarely",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "s",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "s",
+      "long_term_solutions": "ss"
+    },
+    "rate_us": 7
+  },
+  {
+    "water_supply_satisfaction": 5,
+    "frequency_of_water_issues": "Never",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "d",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "dd",
+      "long_term_solutions": "ddddddddd"
+    },
+    "rate_us": 6
+  },
+  {
+    "water_supply_satisfaction": 5,
+    "frequency_of_water_issues": "Never",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "q",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "qq",
+      "long_term_solutions": "qqq"
+    },
+    "rate_us": 5
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Several times a week",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "r",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "rrrrr",
+      "long_term_solutions": "rr"
+    },
+    "rate_us": 3
+  },
+  {
+    "frequency_of_water_issues": "Every day",
+    "water_supply_satisfaction": 2,
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "e",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "ee",
+      "long_term_solutions": "ee"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 1,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "w",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "ww",
+      "long_term_solutions": "www"
+    },
+    "rate_us": 9
+  },
+  {
+    "water_supply_satisfaction": 3,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "ww",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "www",
+      "long_term_solutions": "wwww"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "f",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "ff",
+      "long_term_solutions": "fff"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "dd",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "dd",
+      "long_term_solutions": "ddd"
+    },
+    "rate_us": 9
+  },
+  {
+    "water_supply_satisfaction": 1,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "g",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "gg",
+      "long_term_solutions": "ggg"
+    },
+    "rate_us": 7
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Several times a week",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "g",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "gg",
+      "long_term_solutions": "ggg"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "r",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "rr",
+      "long_term_solutions": "rrrr"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Several times a week",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "4",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "44",
+      "long_term_solutions": "g4g4"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "gr",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "gr",
+      "long_term_solutions": "gr"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 3,
+    "frequency_of_water_issues": "Once a week",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "rrr",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "rrr",
+      "long_term_solutions": "rrr"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 3,
+    "frequency_of_water_issues": "Once a week",
+    "primary_water_source": "Water Tankers",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "efe",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "weef",
+      "long_term_solutions": "wefeeer"
+    },
+    "rate_us": 6
+  },
+  {
+    "water_supply_satisfaction": 1,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "fefe",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "fewfwe",
+      "long_term_solutions": "wfeweer"
+    },
+    "rate_us": 7
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Every day",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "yes time delay in daily routine",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "need more borewells",
+      "long_term_solutions": "better water management in our street"
+    },
+    "rate_us": 8
+  },
+  {
+    "water_supply_satisfaction": 1,
+    "frequency_of_water_issues": "Several times a week",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "delay in whole time",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "need proper support",
+      "long_term_solutions": "timely assistance required"
+    },
+    "rate_us": 9
+  },
+  {
+    "water_supply_satisfaction": 2,
+    "frequency_of_water_issues": "Several times a week",
+    "primary_water_source": "Borewell",
+    "use_of_water_purifier": false,
+    "impact_of_crisis": "lol",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "1",
+      "long_term_solutions": "23"
+    },
+    "rate_us": 9
+  },
+  {
+    "water_supply_satisfaction": 3,
+    "frequency_of_water_issues": "Never",
+    "primary_water_source": "Municipal Supply",
+    "use_of_water_purifier": true,
+    "impact_of_crisis": "test",
+    "suggestions_for_improvement": {
+      "short_term_solutions": "hi",
+      "long_term_solutions": "hi"
+    },
+    "rate_us": 7
+  }
+]

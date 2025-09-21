@@ -1,0 +1,46 @@
+import React from "react";
+import { Link } from "react-router-dom"; 
+import Logo from "../Assets/Logo_2.png";
+import { BsTwitter, BsYoutube  } from "react-icons/bs";
+import { SiLinkedin } from "react-icons/si";
+import { FaFacebookF } from "react-icons/fa";
+
+const Footer = () => {
+  return (
+    <div className="footer-wrapper">
+      <div className="footer-section-one">
+        <div className="footer-logo-container">
+          <img src={Logo} alt="Logo" />
+        </div>
+        <div className="footer-icons">
+          <BsTwitter />
+          <SiLinkedin />
+          <BsYoutube />
+          <FaFacebookF />
+        </div>
+      </div>
+    
+      
+      <div className="footer-section-two">
+        <div className="footer-section-columns">
+          <span>Qualtiy</span>
+          <span>Help</span>
+          <span>Share</span>
+          <span>Work</span>
+        </div>
+        <div className="footer-section-columns">
+          <span>+91 8882-498-498</span>
+          <span>survey@survey.com</span>
+          <span>admin@survey.com</span>
+          <span>contact@survey.com</span>
+        </div>
+        <div className="footer-section-columns">
+          <span>Terms & Conditions</span>
+          <span>Privacy Policy</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default Footer;

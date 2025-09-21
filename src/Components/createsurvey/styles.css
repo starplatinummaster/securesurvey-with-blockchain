@@ -1,0 +1,101 @@
+.App {
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+h1 {
+  text-align: center;
+}
+.survey-list {
+  max-width: 600px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px;
+  padding-top: 0;
+}
+.App__header a,
+.survey-list a {
+  color: #161616;
+  text-decoration: none;
+}
+.App__header h1 {
+  margin: 0;
+  padding: 16px;
+  font-weight: 700;
+}
+.survey-list h1{
+  position: relative;
+  font-size: clamp(2rem, 3.5vw, 4rem);
+  margin-top: -100px;
+  margin-bottom: 100px;
+  color: #4c4c4c;
+}
+.survey-list ul {
+  list-style-type: none;
+  box-sizing: border-box;
+  padding-left: 16px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.survey-list li {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  line-height: 24px;
+  font-size: 16px;
+  gap: 8px;
+}
+.survey-list li a {
+  font-size: 16px;
+}
+.add-btn {
+  padding: 16px 48px;
+  background: #dea71c;
+  border-radius: 4px;
+  cursor: pointer;
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 24px;
+  text-align: center;
+  color: white;
+  border: 2px solid transparent;
+}
+.add-btn:hover,
+.add-btn:focus {
+  background-color: #45a049;
+}
+
+.btn {
+  padding: 8px 24px;
+  border-radius: 100px;
+  font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 24px;
+  cursor: pointer;
+}
+.edit-link {
+  margin-left: auto;
+  outline: none;
+}
+.btn--danger {
+  color: #0056b3;
+}
+.btn--danger:hover,
+.btn--danger:focus {
+  background-color: rgba(230, 10, 62, 0.1);
+}
+.btn--primary:hover,
+.btn--primary:focus {
+  background-color: rgba(25, 179, 148, 0.1);
+}
+.back-btn {
+  margin-bottom: 8px;
+}
